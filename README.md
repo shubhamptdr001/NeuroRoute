@@ -389,7 +389,7 @@ Run the automated test suite inside the virtual environment:
 ## 16. Author and Project Information
 
 - **Project:** NeuroRoute
-- **Author:** Priyal Patidar
+- **Author:** Shubham Patidar
 - **License:** No license file (`LICENSE`) is currently specified in this repository.
 - **Contributions:** Contributions are welcome via pull requests or issue reports once hosted on GitHub. Please ensure new features preserve existing routing tests and never commit `.env` files or API credentials.
 - **Contact:** Please use GitHub issues or repository discussions once published.
