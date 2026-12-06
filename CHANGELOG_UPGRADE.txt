@@ -1,0 +1,16 @@
+NEUROROUTE UPGRADE
+
+1. Fixed sidebar display bug that printed a Streamlit DeltaGenerator object.
+2. Replaced simple lexical overlap retrieval with BM25-style lexical ranking.
+3. Added robust document chunking for longer PDF text.
+4. Added tests for low route, advanced route, calculator, RAG, vision route,
+   and empty retrieval handling.
+5. Made escalation threshold reachable for weak complex live responses.
+6. Improved benchmark messaging to prevent demo-mode numbers being treated as
+   real-world cost/latency savings.
+7. Updated README and startup guide with exact setup requirements and honest
+   capability boundaries.
+
+Still requires user-supplied provider API key for real LLM inference.
+Confidence remains heuristic; costs remain estimates based on configured rates.
+Scanned PDF OCR and vector-embedding retrieval are not included in this build.

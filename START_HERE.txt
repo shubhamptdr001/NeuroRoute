@@ -1,0 +1,29 @@
+NEUROROUTE - START HERE
+
+1. Extract this ZIP folder.
+2. Open the NeuroRoute folder in VS Code.
+3. Double-click RUN_NEUROROUTE.bat.
+4. Wait for package installation and server startup.
+5. Open http://localhost:8501 if needed.
+
+IMPORTANT:
+- Without GROQ_API_KEY, the app runs in Local Demo Mode. Routing, local retrieval,
+  safe tools and telemetry work, but LLM answers are simulated.
+- To enable live AI, open the .env file created on first launch and set
+  GROQ_API_KEY=your_own_key. Save it and restart RUN_NEUROROUTE.bat.
+- Never send anyone your .env file or API key.
+- If a provider model ID is no longer available, update SMALL_MODEL,
+  ADVANCED_MODEL or VISION_MODEL in .env to a currently supported ID.
+
+UPGRADE NOTES:
+- Fixed Streamlit sidebar DeltaGenerator debug output.
+- Improved local PDF retrieval ranking (BM25-style lexical search).
+- Added six automated core tests.
+- Added clearer demo/live and benchmark warnings.
+
+Tests (after setup):
+  .venv\Scripts\activate
+  pytest -q
+
+The project has been syntax-checked and its six core tests pass in the build
+environment. Live provider calls still require your own API key and network.
