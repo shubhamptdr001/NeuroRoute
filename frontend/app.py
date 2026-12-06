@@ -12,20 +12,20 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from backend import config as backend_config  # noqa: E402
-from backend.benchmark import benchmark_to_csv, benchmark_to_json  # noqa: E402
-from frontend.components import (  # noqa: E402
+from backend import config as backend_config  
+from backend.benchmark import benchmark_to_csv, benchmark_to_json  
+from frontend.components import (  
     confidence_meter,
     metric_tile,
     path_badge,
     status_dot,
     tile,
 )
-from frontend.styles import inject_styles  # noqa: E402
+from frontend.styles import inject_styles  
 
 st.set_page_config(
     page_title="NeuroRoute | Self-Optimizing AI Inference",
-    page_icon="🧠",
+    page_icon="🫟",
     layout="wide",
 )
 
@@ -160,6 +160,9 @@ with st.sidebar:
         )
         st.caption(f"Embedder: `{rag_cfg.get('embedding_model', backend_config.EMBEDDING_MODEL)}`")
 
+    st.markdown('<div class="nr-sidebar-heading">Request History</div>', unsafe_allow_html=True)
+    sidebar_history_slot = st.empty()
+
     st.markdown('<div class="nr-sidebar-heading">Build Info</div>', unsafe_allow_html=True)
     with st.container(border=True):
         st.caption(
@@ -168,7 +171,7 @@ with st.sidebar:
 
 
 # ---- Hero Header & Top Stat Tiles ----
-st.markdown('<h1 class="nr-hero-title">NeuroRoute</h1>', unsafe_allow_html=True)
+st.markdown('<h1 class="nr-hero-title">🫟NeuroRoute</h1>', unsafe_allow_html=True)
 st.markdown(
     '<p class="nr-hero-subtitle">Self-Optimizing AI Inference Architecture · Adaptive Routing, Vector RAG, Verification & Benchmarking</p>',
     unsafe_allow_html=True,
@@ -377,7 +380,7 @@ with tab_chat:
 
     # Keep chat_input available for quick submission & AppTest integration compatibility
     chat_query = st.chat_input(
-        "Quick ask… e.g. What is FedAvg? or Analyze and compare FedAvg vs FedProx",
+        "Quick ask… e.g.What is Tuple in Python? ",
         key="chat_query",
     )
 
@@ -412,7 +415,7 @@ with tab_chat:
                 esc_badge = (
                     '<span class="nr-badge" style="background-color:#FEF3C7;color:#92400E;">Escalated</span>'
                     if esc_triggered
-                    else '<span class="nr-badge" style="background-color:#ECFDF3;color:#14532D;">Direct Route</span>'
+                    else '<span class="nr-badge" style="background-color:#F3E8FF;color:#581C87;">Direct Route</span>'
                 )
                 st.markdown(
                     f'<div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem;margin-bottom:0.4rem;">'
@@ -599,11 +602,11 @@ with tab_dashboard:
                     st.echarts_chart(
                         {
                             "backgroundColor": "#FFFFFF",
-                            "color": ["#22A55A"],
+                            "color": ["#9333EA"],
                             "tooltip": {"trigger": "axis"},
                             "grid": {"left": "4%", "right": "4%", "bottom": "12%", "containLabel": True},
                             "xAxis": {"type": "category", "data": stage_names, "axisLabel": {"color": "#4B5563", "rotate": 15}},
-                            "yAxis": {"type": "value", "name": "ms", "nameTextStyle": {"color": "#6B7280"}, "splitLine": {"lineStyle": {"color": "#ECFDF3"}}},
+                            "yAxis": {"type": "value", "name": "ms", "nameTextStyle": {"color": "#6B7280"}, "splitLine": {"lineStyle": {"color": "#F3E8FF"}}},
                             "series": [{"type": "bar", "data": stage_ms, "itemStyle": {"borderRadius": [6, 6, 0, 0]}}],
                         },
                         alt="Stage execution timings in milliseconds",
@@ -616,7 +619,7 @@ with tab_dashboard:
                 st.echarts_chart(
                     {
                         "backgroundColor": "#FFFFFF",
-                        "color": ["#A7E3B5", "#22A55A"],
+                        "color": ["#D8B4FE", "#9333EA"],
                         "tooltip": {"trigger": "item"},
                         "legend": {"bottom": 0, "textStyle": {"color": "#4B5563"}},
                         "series": [
@@ -787,12 +790,12 @@ with tab_benchmark:
                 st.echarts_chart(
                     {
                         "backgroundColor": "#FFFFFF",
-                        "color": ["#22A55A", "#9CA3AF"],
+                        "color": ["#9333EA", "#9CA3AF"],
                         "legend": {"data": ["Adaptive NeuroRoute", "Fixed GPT-OSS 120B"], "textStyle": {"color": "#4B5563"}},
                         "tooltip": {"trigger": "axis"},
                         "dataset": {"source": chart_df},
                         "xAxis": {"type": "category", "axisLabel": {"color": "#4B5563"}},
-                        "yAxis": {"type": "value", "name": "ms", "splitLine": {"lineStyle": {"color": "#ECFDF3"}}},
+                        "yAxis": {"type": "value", "name": "ms", "splitLine": {"lineStyle": {"color": "#F3E8FF"}}},
                         "series": [
                             {"type": "bar", "name": "Adaptive NeuroRoute", "encode": {"x": "query_id", "y": "adaptive_latency_ms"}},
                             {"type": "bar", "name": "Fixed GPT-OSS 120B", "encode": {"x": "query_id", "y": "fixed_latency_ms"}},
@@ -805,12 +808,12 @@ with tab_benchmark:
                 st.echarts_chart(
                     {
                         "backgroundColor": "#FFFFFF",
-                        "color": ["#22A55A", "#9CA3AF"],
+                        "color": ["#9333EA", "#9CA3AF"],
                         "legend": {"data": ["Adaptive NeuroRoute", "Fixed GPT-OSS 120B"], "textStyle": {"color": "#4B5563"}},
                         "tooltip": {"trigger": "axis"},
                         "dataset": {"source": cost_df},
                         "xAxis": {"type": "category", "axisLabel": {"color": "#4B5563"}},
-                        "yAxis": {"type": "value", "name": "USD", "splitLine": {"lineStyle": {"color": "#ECFDF3"}}},
+                        "yAxis": {"type": "value", "name": "USD", "splitLine": {"lineStyle": {"color": "#F3E8FF"}}},
                         "series": [
                             {"type": "bar", "name": "Adaptive NeuroRoute", "encode": {"x": "query_id", "y": "adaptive_cost_usd"}},
                             {"type": "bar", "name": "Fixed GPT-OSS 120B", "encode": {"x": "query_id", "y": "fixed_cost_usd"}},
@@ -823,12 +826,12 @@ with tab_benchmark:
             st.echarts_chart(
                 {
                     "backgroundColor": "#FFFFFF",
-                    "color": ["#22A55A", "#9CA3AF"],
+                    "color": ["#9333EA", "#9CA3AF"],
                     "legend": {"data": ["Adaptive NeuroRoute", "Fixed GPT-OSS 120B"], "textStyle": {"color": "#4B5563"}},
                     "tooltip": {"trigger": "axis"},
                     "dataset": {"source": qual_df},
                     "xAxis": {"type": "category", "axisLabel": {"color": "#4B5563"}},
-                    "yAxis": {"type": "value", "min": 0, "max": 1, "splitLine": {"lineStyle": {"color": "#ECFDF3"}}},
+                    "yAxis": {"type": "value", "min": 0, "max": 1, "splitLine": {"lineStyle": {"color": "#F3E8FF"}}},
                     "series": [
                         {"type": "line", "smooth": True, "name": "Adaptive NeuroRoute", "encode": {"x": "query_id", "y": "adaptive_quality"}},
                         {"type": "line", "smooth": True, "name": "Fixed GPT-OSS 120B", "encode": {"x": "query_id", "y": "fixed_quality"}},
@@ -978,3 +981,30 @@ with tab_health:
             st.json(health, expanded=True)
         else:
             st.error("Backend `/health` could not be reached.")
+
+
+# ---- Populate Sidebar Request History (after Playground updates session_state.history) ----
+with sidebar_history_slot.container(border=True):
+    hist_items = st.session_state.get("history") or []
+    if not hist_items:
+        st.caption("No requests yet.")
+    else:
+        total_hist = len(hist_items)
+        for idx, item in enumerate(reversed(hist_items[-6:])):
+            h_res = item.get("result") or {}
+            h_path = item.get("selected_path") or h_res.get("final_path") or h_res.get("path_id", "")
+            h_query = str(item.get("query", ""))
+            short_q = h_query[:34] + ("…" if len(h_query) > 34 else "")
+            if st.button(
+                f"{short_q} · {h_path}",
+                key=f"sidebar_hist_{total_hist}_{idx}",
+                type="secondary",
+                use_container_width=True,
+                help=h_query,
+            ):
+                st.session_state.last_result = h_res
+                st.session_state.playground_query = h_query
+                st.rerun()
+        if st.button("Clear history", key="sidebar_clear_history", type="secondary", use_container_width=True):
+            st.session_state.history = []
+            st.rerun()

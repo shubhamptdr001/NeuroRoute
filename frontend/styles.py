@@ -1,4 +1,4 @@
-"""Centralized CSS styling for the NeuroRoute light-green tile UI."""
+"""Centralized CSS styling for the NeuroRoute light-purple tile UI."""
 
 import streamlit as st
 
@@ -22,7 +22,7 @@ html, body, [class*="css"] {
 }
 
 [data-testid="stSidebar"] {
-    border-right: 1px solid #E5E7EB;
+    border-right: 1px solid #E9D5FF;
 }
 
 .block-container {
@@ -48,21 +48,21 @@ html, body, [class*="css"] {
     margin: 0 0 1.25rem 0;
 }
 
-/* ---- Tile / Card Layout ---- */
+/* ---- Tile / Card Layout (Light Purple Tint on White) ---- */
 /* Targets st.container(border=True) wrapper via Streamlit's data-testid */
 [data-testid="stVerticalBlockBorderWrapper"] {
-    background-color: #FFFFFF !important;
-    border: 1px solid #E5E7EB !important;
+    background: linear-gradient(180deg, #FFFFFF 0%, #FAF5FF 100%) !important;
+    border: 1px solid #E9D5FF !important;
     border-radius: 16px !important;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
+    box-shadow: 0 2px 10px rgba(147, 51, 234, 0.06) !important;
     padding: 20px 22px !important;
     transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease !important;
 }
 
 [data-testid="stVerticalBlockBorderWrapper"]:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(17, 24, 39, 0.08) !important;
-    border-color: #D1FAE5 !important;
+    box-shadow: 0 6px 18px rgba(147, 51, 234, 0.12) !important;
+    border-color: #D8B4FE !important;
 }
 
 /* Sidebar tiles slightly tighter */
@@ -86,24 +86,24 @@ html, body, [class*="css"] {
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: #14532D;
+    color: #581C87;
     margin: 0 0 0.5rem 0;
 }
 
 /* ---- Stat & Metric Tiles ---- */
 .nr-stat-tile {
-    background-color: #FFFFFF;
-    border: 1px solid #E5E7EB;
+    background: linear-gradient(180deg, #FFFFFF 0%, #FAF5FF 100%);
+    border: 1px solid #E9D5FF;
     border-radius: 16px;
     padding: 14px 18px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 2px 10px rgba(147, 51, 234, 0.06);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
     height: 100%;
 }
 
 .nr-stat-tile:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(17, 24, 39, 0.07);
+    box-shadow: 0 6px 18px rgba(147, 51, 234, 0.12);
 }
 
 .nr-stat-label {
@@ -133,8 +133,8 @@ html, body, [class*="css"] {
 }
 
 .nr-delta-pos {
-    background-color: #ECFDF3;
-    color: #14532D;
+    background-color: #F3E8FF;
+    color: #581C87;
 }
 
 .nr-delta-neg {
@@ -147,12 +147,12 @@ html, body, [class*="css"] {
     color: #4B5563;
 }
 
-/* ---- Pill-Style Tabs ---- */
+/* ---- Pill-Style Tabs (Light Purple Active) ---- */
 /* Targets Streamlit's st.tabs tablist & tab buttons */
 [data-testid="stTabs"] [role="tablist"] {
     gap: 0.5rem;
-    background-color: #F6FBF8;
-    border: 1px solid #E5E7EB;
+    background-color: #FAF5FF;
+    border: 1px solid #E9D5FF;
     border-radius: 14px;
     padding: 6px;
     margin-bottom: 1.25rem;
@@ -171,52 +171,50 @@ html, body, [class*="css"] {
 }
 
 [data-testid="stTabs"] [role="tab"]:hover {
-    color: #14532D !important;
-    background-color: #ECFDF3 !important;
+    color: #581C87 !important;
+    background-color: #F3E8FF !important;
 }
 
 [data-testid="stTabs"] [role="tab"][aria-selected="true"] {
-    background-color: #A7E3B5 !important;
-    color: #14532D !important;
-    box-shadow: 0 1px 4px rgba(20, 83, 45, 0.12) !important;
+    background-color: #D8B4FE !important;
+    color: #581C87 !important;
+    box-shadow: 0 1px 4px rgba(88, 28, 135, 0.14) !important;
 }
 
-/* Hide default Streamlit red/colored tab underline bar */
+/* Hide default Streamlit tab underline bar */
 [data-testid="stTabs"] [data-baseweb="tab-highlight"] {
     display: none !important;
 }
 
-/* ---- Light-Green Buttons ---- */
-/* Primary buttons */
+/* ---- Light-Purple & Purple Buttons ---- */
 .stButton > button[kind="primary"],
 .stButton > button[data-testid="stBaseButton-primary"],
 .stDownloadButton > button[kind="primary"] {
-    background-color: #A7E3B5 !important;
-    color: #14532D !important;
+    background-color: #D8B4FE !important;
+    color: #581C87 !important;
     border: none !important;
     border-radius: 12px !important;
     font-weight: 600 !important;
     padding: 0.55rem 1.15rem !important;
     transition: all 0.2s ease !important;
-    box-shadow: 0 2px 6px rgba(34, 165, 90, 0.14) !important;
+    box-shadow: 0 2px 6px rgba(147, 51, 234, 0.18) !important;
 }
 
 .stButton > button[kind="primary"]:hover:not(:disabled),
 .stButton > button[data-testid="stBaseButton-primary"]:hover:not(:disabled),
 .stDownloadButton > button[kind="primary"]:hover:not(:disabled) {
-    background-color: #86D99B !important;
-    color: #14532D !important;
+    background-color: #C084FC !important;
+    color: #3B0764 !important;
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(34, 165, 90, 0.22) !important;
+    box-shadow: 0 4px 12px rgba(147, 51, 234, 0.28) !important;
 }
 
-/* Secondary / outline buttons & download buttons */
 .stButton > button[kind="secondary"],
 .stButton > button[data-testid="stBaseButton-secondary"],
 .stDownloadButton > button {
     background-color: #FFFFFF !important;
-    color: #14532D !important;
-    border: 1px solid #A7E3B5 !important;
+    color: #581C87 !important;
+    border: 1px solid #D8B4FE !important;
     border-radius: 12px !important;
     font-weight: 600 !important;
     transition: all 0.2s ease !important;
@@ -225,32 +223,32 @@ html, body, [class*="css"] {
 .stButton > button[kind="secondary"]:hover:not(:disabled),
 .stButton > button[data-testid="stBaseButton-secondary"]:hover:not(:disabled),
 .stDownloadButton > button:hover:not(:disabled) {
-    background-color: #ECFDF3 !important;
-    border-color: #22A55A !important;
+    background-color: #FAF5FF !important;
+    border-color: #9333EA !important;
     transform: translateY(-1px);
-    box-shadow: 0 3px 10px rgba(34, 165, 90, 0.12) !important;
+    box-shadow: 0 3px 10px rgba(147, 51, 234, 0.14) !important;
 }
 
 .stButton > button:disabled,
 .stDownloadButton > button:disabled {
-    background-color: #E5F5EA !important;
+    background-color: #F3E8FF !important;
     color: #6B7280 !important;
-    border-color: #D1FAE5 !important;
+    border-color: #E9D5FF !important;
     box-shadow: none !important;
     transform: none !important;
 }
 
 /* ---- File Uploader Dashed Drop Zone ---- */
 [data-testid="stFileUploaderDropzone"] {
-    border: 1.5px dashed #A7E3B5 !important;
+    border: 1.5px dashed #D8B4FE !important;
     border-radius: 12px !important;
-    background-color: #F9FEFB !important;
+    background-color: #FAF5FF !important;
     transition: border-color 0.2s ease, background-color 0.2s ease !important;
 }
 
 [data-testid="stFileUploaderDropzone"]:hover {
-    border-color: #22A55A !important;
-    background-color: #ECFDF3 !important;
+    border-color: #9333EA !important;
+    background-color: #F3E8FF !important;
 }
 
 /* ---- Badges, Status Dots & Confidence Meter ---- */
@@ -285,16 +283,16 @@ html, body, [class*="css"] {
 .nr-meter-track {
     width: 100%;
     height: 10px;
-    background-color: #ECFDF3;
+    background-color: #F3E8FF;
     border-radius: 999px;
     overflow: hidden;
-    border: 1px solid #D1FAE5;
+    border: 1px solid #E9D5FF;
     margin: 6px 0 4px 0;
 }
 
 .nr-meter-fill {
     height: 100%;
-    background: linear-gradient(90deg, #86D99B 0%, #22A55A 100%);
+    background: linear-gradient(90deg, #C084FC 0%, #9333EA 100%);
     border-radius: 999px;
     transition: width 0.3s ease;
 }

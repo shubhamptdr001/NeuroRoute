@@ -8,9 +8,9 @@ import streamlit as st
 
 _PATH_STYLES: dict[str, tuple[str, str, str]] = {
     # path_id_prefix -> (bg_color, text_color, default_label)
-    "PATH_A": ("#ECFDF3", "#14532D", "PATH A · Simple"),
-    "PATH_B": ("#EFF6FF", "#1E40AF", "PATH B · Vector RAG"),
-    "PATH_C": ("#F5F3FF", "#5B21B6", "PATH C · Complex"),
+    "PATH_A": ("#F3E8FF", "#581C87", "PATH A · Simple"),
+    "PATH_B": ("#EDE9FE", "#4C1D95", "PATH B · Vector RAG"),
+    "PATH_C": ("#FAF5FF", "#6B21A8", "PATH C · Complex"),
     "PATH_D": ("#FEF3C7", "#92400E", "PATH D · Tool"),
     "VISION": ("#FCE7F3", "#9D174D", "VISION · Multimodal"),
 }
@@ -103,7 +103,7 @@ def confidence_meter(confidence: float, threshold: float = 0.72) -> None:
         <div style="margin-top:0.5rem;">
             <div style="display:flex;justify-content:space-between;font-size:0.84rem;font-weight:600;color:#111827;">
                 <span>Confidence</span>
-                <span style="color:#14532D;">{pct:.0f}% <span style="color:#6B7280;font-weight:500;">(threshold {thresh_pct:.0f}%)</span></span>
+                <span style="color:#581C87;">{pct:.0f}% <span style="color:#6B7280;font-weight:500;">(threshold {thresh_pct:.0f}%)</span></span>
             </div>
             <div class="nr-meter-track">
                 <div class="nr-meter-fill" style="width:{pct:.1f}%;"></div>

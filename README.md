@@ -1,5 +1,7 @@
 # NeuroRoute: Self-Optimizing AI Inference Architecture
 
+![NeuroRoute](assets/neuroroute-logo.png)
+
 ## 1. Introduction
 
 NeuroRoute is an adaptive LLM inference orchestration system built with Python, FastAPI, Groq API, FAISS, Sentence Transformers, and Streamlit. Instead of sending every prompt to a single expensive frontier model, NeuroRoute inspects each incoming request for complexity, reasoning signals, document grounding needs, arithmetic/statistical tool triggers, and optional image inputs—then dynamically selects an execution path across a small fast model (`openai/gpt-oss-20b`), an advanced reasoning model (`openai/gpt-oss-120b`), local FAISS vector retrieval, or deterministic Python tools, followed by verification, heuristic confidence evaluation, and controlled escalation.
